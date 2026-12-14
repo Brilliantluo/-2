@@ -481,7 +481,15 @@ function startGame() {
   startTimer();
   nextQuestion();
 }
-
+function getTitle(score) {
+  if (score > 1200) return '斗战胜佛';
+  if (score > 800) return '齐天大圣';
+  if (score > 500) return '美猴王';
+  if (score > 300) return '速算大圣';
+  if (score > 150) return '小圣';
+  if (score > 50) return '小猴子';
+  return '花果山小兵';
+}
 function endGame() {
   running = false;
   autoListen = false;
@@ -514,11 +522,13 @@ function endGame() {
 
 function showResult(score, best, isNewBest, comment) {
   const diffName = difficulty === 'easy' ? '10以内' : '20以内';
+  const title = getTitle(score);   // ← 新增
   const ov = document.createElement('div');
   ov.className = 'ov';
   ov.innerHTML = `<div class="card">
-    <div style="font-size:3.5rem;">${score >= 150 ? '🏆' : '🐵'}</div>
+    <div style="font-size:3.5rem;">${score > 1200 ? '🏆' : score >= 150 ? '🏆' : '🐵'}</div>
     <h2>时间到！</h2>
+    <p style="font-size:1.1rem;font-weight:900;color:#b8860b;">称号：${title}</p>
     <p style="font-size:.85rem;color:#8b6b3c;">难度：${diffName}</p>
     <p>本次得分</p>
     <div class="big">${score}</div>

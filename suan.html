@@ -498,10 +498,14 @@ function endGame() {
   const isNewBest = score > best;
   if (isNewBest) localStorage.setItem(key, String(score));
 
+  const title = getTitle(score);
   let comment;
-  if (score >= 300) comment = '哈哈哈！你已是速算大圣啦！';
-  else if (score >= 150) comment = '好厉害！再练练能成小圣！';
-  else if (score >= 50) comment = '不错不错！继续加油！';
+  if (score > 1200) comment = '哈哈哈！斗战胜佛在此，无人能敌！';
+  else if (score > 800) comment = '齐天大圣归来！太厉害了！';
+  else if (score > 500) comment = '美猴王出手，果然不凡！';
+  else if (score > 300) comment = '哈哈哈！你已是速算大圣啦！';
+  else if (score > 150) comment = '好厉害！再练练能成小圣！';
+  else if (score > 50) comment = '不错不错！继续加油！';
   else comment = '别急，慢慢算，俺老孙等你！';
 
   speak(comment);
